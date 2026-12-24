@@ -1,0 +1,20 @@
+---
+interface Props {
+  lang: 'ar' | 'en';
+}
+const { lang } = Astro.props;
+---
+<div class="social-row">
+  <a class="social-link" href="https://twitter.com/imohdmaher" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.9l-5.4-6.9L4.8 22H1.7l8.1-9.3L1 2h7.1l4.9 6.3L18.9 2Zm-1.2 18h1.9L7.4 4h-2l12.3 16Z"/></svg>
+    <span>{lang === 'ar' ? 'تويتر' : 'Twitter'}</span>
+  </a>
+  <a class="social-link" href="https://instagram.com/imohdmaher" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+    <span>{lang === 'ar' ? 'إنستقرام' : 'Instagram'}</span>
+  </a>
+  <a class="social-link" href="mailto:mr.mohamaher@gmail.com">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="M3 6l9 6.5L21 6"/></svg>
+    <span>{lang === 'ar' ? 'راسلني' : 'Email'}</span>
+  </a>
+</div>

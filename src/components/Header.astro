@@ -1,0 +1,15 @@
+---
+interface Props {
+  lang: 'ar' | 'en';
+  altHref: string;
+}
+const { lang, altHref } = Astro.props;
+---
+<header class="site-header">
+  <a class="brand display-face" href={lang === 'ar' ? '/ar/' : '/en/'}>
+    {lang === 'ar' ? 'محمد ماهر' : 'Mohammed Maher'}
+  </a>
+  <a class="lang-toggle" href={altHref}>
+    {lang === 'ar' ? 'English' : 'العربية'}
+  </a>
+</header>

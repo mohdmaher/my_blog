@@ -1,0 +1,23 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  lang: 'ar' | 'en';
+  title: string;
+}
+const { lang, title } = Astro.props;
+const dir = lang === 'ar' ? 'rtl' : 'ltr';
+---
+<!DOCTYPE html>
+<html lang={lang} dir={dir}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+</head>
+<body dir={dir}>
+  <div class="wrap">
+    <slot />
+  </div>
+</body>
+</html>

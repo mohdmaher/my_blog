@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+export async function getStaticPaths() {
+  const essays = await getCollection('essays-ar');
+  return essays.map(essay => ({
+    params: { slug: essay.slug },
+    props: { essay },
+  }));
+}
+
+const { essay } = Astro.props;
+const { Content } = await essay.render();
+---
+<BaseLayout lang="ar" title={`${essay.data.title} — محمد ماهر`}>
+  <Header lang="ar" altHref={`/en/${essay.slug}/`} />
+
+  <a class="back-link" href="/ar/">→ الفهرس</a>
+
+  <article class="article">
+    {essay.data.cover && <img class="article-cover" src={essay.data.cover} alt="" />}
+    <h1 class="article-title body-face display-face">{essay.data.title}</h1>
+    <p class="article-meta">{essay.data.readingTime ?? ''}</p>
+    <div class="body-face">
+      <Content />
+    </div>
+  </article>
+
+  <Footer lang="ar" />
+</BaseLayout>

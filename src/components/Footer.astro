@@ -1,0 +1,11 @@
+---
+interface Props {
+  lang: 'ar' | 'en';
+}
+const { lang } = Astro.props;
+---
+<footer class="site-footer">
+  {lang === 'ar'
+    ? <span>"أبصِر ما وراء الخفيّ"</span>
+    : <span>"See beyond the unseen."</span>}
+</footer>

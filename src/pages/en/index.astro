@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SocialRow from '../../components/SocialRow.astro';
+import DailyQuote from '../../components/DailyQuote.astro';
+
+const essays = (await getCollection('essays-en'))
+  .filter(e => !e.data.draft)
+  .sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
+---
+<BaseLayout lang="en" title="Mohammed Maher — Writings">
+  <Header lang="en" altHref="/ar/" />
+
+  <section class="hero">
+    <DailyQuote lang="en" />
+    <SocialRow lang="en" />
+  </section>
+
+  <div class="ornament">⁘</div>
+
+  <div class="index-label">Index of Essays</div>
+
+  {essays.map(essay => (
+    <a class="entry" href={`/en/${essay.slug}/`}>
+      <div class="entry-main">
+        <p class="entry-title body-face display-face">{essay.data.title}</p>
+        <p class="entry-meta">{essay.data.readingTime ?? ''}</p>
+      </div>
+      <div class="entry-mark">۞</div>
+    </a>
+  ))}
+
+  <Footer lang="en" />
+</BaseLayout>
