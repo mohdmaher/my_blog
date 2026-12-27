@@ -119,12 +119,12 @@ header.site-header{
 .article figure img{ width:100%; border-radius:2px; border:1px solid var(--line); }
 .article figcaption{ font-size:.85rem; color:var(--ink-dim); text-align:center; margin-top:.6rem; font-style:italic; }
 
-.article div.body-face > p:first-of-type::first-letter{
+/* Drop cap for English only: in Arabic it breaks the first letter away from its word */
+body[dir="ltr"] .article div.body-face > p:first-of-type::first-letter{
+  font-family:'IM Fell English SC', serif;
   font-size:3.6rem; float: inline-start; line-height:.8;
   padding-inline-end:.12em; margin-top:.08em; color:var(--bronze);
 }
-body[dir="rtl"] .article div.body-face > p:first-of-type::first-letter{ font-family:'Aref Ruqaa', serif; }
-body[dir="ltr"] .article div.body-face > p:first-of-type::first-letter{ font-family:'IM Fell English SC', serif; }
 
 footer.site-footer{
   text-align:center; margin-top:5rem; padding-top:2.5rem; border-top:1px solid var(--line);
