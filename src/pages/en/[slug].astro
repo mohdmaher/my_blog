@@ -21,9 +21,9 @@ const { Content } = await essay.render();
   <a class="back-link" href="/en/">← Index</a>
 
   <article class="article">
-    {essay.data.cover && <img class="article-cover" src={essay.data.cover} alt="" />}
     <h1 class="article-title body-face display-face">{essay.data.title}</h1>
-    <p class="article-meta">{essay.data.readingTime ?? ''}</p>
+    <p class="article-meta">{[new Date(essay.data.pubDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), essay.data.readingTime].filter(Boolean).join(' · ')}</p>
+    {essay.data.cover && <img class="article-cover" src={essay.data.cover} alt="" />}
     <div class="body-face">
       <Content />
     </div>
